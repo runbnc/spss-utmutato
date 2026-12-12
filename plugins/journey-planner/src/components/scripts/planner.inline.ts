@@ -1,7 +1,15 @@
 // Útvonaltervező: the reader ticks what their course needs and gets an ordered list of notes.
 // The choice is kept in the address (?ut=...) so a teacher can share it, and in the browser.
 
-type Option = { code: string; label: string; notes: string[]; spss?: boolean; test?: boolean };
+type Option = {
+  code: string;
+  label: string;
+  notes: string[];
+  spss?: boolean;
+  test?: boolean;
+  /** optional effect-size sub-note, added only when "hm" is ticked */
+  effect?: string[];
+};
 type Group = { title: string; options: Option[] };
 
 // ---- The mapping (checked with Bence, 12 Dec 2026) ----
@@ -25,9 +33,9 @@ const GROUPS: Group[] = [
   {
     title: "Hipotézisvizsgálat",
     options: [
-      { code: "t", label: "Két csoport összehasonlítása (t-próba)", notes: ["4.4", "4.5", "6.1", "6.4"], spss: true, test: true },
-      { code: "anova", label: "Három vagy több csoport összehasonlítása (ANOVA)", notes: ["4.4", "4.5", "6.2", "6.4"], spss: true, test: true },
-      { code: "kt", label: "Két kategoriális változó kapcsolata (kereszttábla)", notes: ["6.3"], spss: true, test: true },
+      { code: "t", label: "Két csoport összehasonlítása (t-próba)", notes: ["4.4", "4.5", "6.1", "6.4"], spss: true, test: true, effect: ["6.1.1"] },
+      { code: "anova", label: "Három vagy több csoport összehasonlítása (ANOVA)", notes: ["4.4", "4.5", "6.2", "6.4"], spss: true, test: true, effect: ["6.2.1"] },
+      { code: "kt", label: "Két kategoriális változó kapcsolata (kereszttábla)", notes: ["6.3"], spss: true, test: true, effect: ["6.3.1"] },
       { code: "np", label: "Csak nemparaméteres próbát használok", notes: ["4.5", "6.4"], spss: true, test: true },
     ],
   },
@@ -35,13 +43,14 @@ const GROUPS: Group[] = [
     title: "Megírás",
     options: [
       { code: "kozles", label: "Az eredményeket a dolgozatban is leírom", notes: ["7.1", "7.2"] },
+      { code: "hm", label: "Hatásmértéket is közlök (TDK, cikk, vagy ha a konzulensem kéri)", notes: ["4.3"] },
       { code: "tdk", label: "TDK-dolgozatot írok, vagy mélyebben érdekel", notes: ["4.2.1"] },
     ],
   },
 ];
 const ALWAYS = ["2.1", "2.2", "2.3", "2.5", "7.3"];
 const IF_SPSS = ["3.1", "3.2", "3.3", "4.1"];
-const IF_TEST = ["4.2", "4.3", "6.0"];
+const IF_TEST = ["4.2", "6.0"];
 const DEFAULT_CODES = ["gf", "lspss", "t", "kozles"];
 const CHAPTERS: Record<string, string> = {
   "1": "1. Adatexport",
@@ -87,6 +96,7 @@ function notesFor(codes: string[]): string[] {
     for (const o of g.options)
       if (codes.includes(o.code)) {
         o.notes.forEach((n) => set.add(n));
+        if (codes.includes("hm")) o.effect?.forEach((n) => set.add(n));
         if (o.spss) spss = true;
         if (o.test) test = true;
       }

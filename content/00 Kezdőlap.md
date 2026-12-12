@@ -16,13 +16,13 @@ Ez az útmutató végigvezet azon, hogyan jutsz el egy **Google Forms** vagy **M
 > [!tip] Hogyan használd?
 > - A kék, aláhúzott szavak **linkek**: kattints rájuk, és az adott jegyzethez jutsz.
 > - Ha a Ctrl lenyomása mellett egy linkre viszed az egeret, előnézetben is megnézheted.
-> - Minden elemzés-jegyzet ugyanazt a szerkezetet követi: *Mikor használd? → Előfeltételek → Hipotézisek → SPSS lépései → Az output olvasása → Hatásmérték → Hogyan írd le? → Gyakori hibák*.
+> - Minden elemzés-jegyzet ugyanazt a szerkezetet követi: *Mikor használd? → Előfeltételek → Hipotézisek → SPSS lépései → Az output olvasása → Hogyan írd le? → Gyakori hibák*.
 > - A lenyitható **🔬 Mélyebben** dobozokban a módszertani háttér és a szakirodalmi vita van, forrásokkal. A szakdolgozathoz nem kell elolvasnod őket, de a TDK-hoz és a konzulensi egyeztetéshez hasznosak.
 
 > [!info] Az útmutató alapelvei
 > - **Welch-próbák alapból:** két csoportnál a Welch-féle t-próbát, három vagy több csoportnál a Welch-féle ANOVA-t és a Games–Howell post hoc próbát használjuk. A klasszikus változatokat lenyitható dobozokban mutatjuk meg, ha a konzulensed ezt kéri.
 > - **Likert-tételek:** a Variable View-ban **Ordinal**, az elemzésben Welch-próba, mellette az eloszlás bemutatása és nemparaméteres ellenőrzés → *4.5 Likert-adatok és normalitás*.
-> - **Hatásmérték:** csak az, amit az SPSS kiír → *4.3 Hatásmérték*.
+> - **Hatásmérték:** opcionális, külön jegyzetekben (alapszintű szakdolgozatban ritkán kérik); ha közlöd, csak azt, amit az SPSS kiír → *4.3 Hatásmérték (opcionális)*.
 > - **Menük:** a képernyőképek és a menünevek angolul szerepelnek (az SPSS angol felülete), mellettük zárójelben a magyar fordítás. Az útmutató SPSS 27-tel készült.
 
 > [!example] 📎 Gyakorló adatbázis
