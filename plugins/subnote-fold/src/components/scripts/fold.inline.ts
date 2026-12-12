@@ -8,6 +8,13 @@ function numberOf(li: Element): string | null {
   return m ? m[1]! : null;
 }
 
+// "6.1.1 Hatásmérték a t-próbához" -> "hatásmérték"; "4.2.1 Egyoldalú és kétoldalú p-érték" -> "egyoldalú és kétoldalú p-érték"
+function topicOf(li: Element): string {
+  const name = (li.querySelector(":scope > a")?.textContent ?? "").replace(NUM, "").replace(/\s*\(opcionális\)\s*$/, "").trim();
+  if (/^hatásmérték/i.test(name)) return "hatásmérték";
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
 function fold(root: Element) {
   const lists = root.querySelectorAll("ul");
   lists.forEach((ul) => {
@@ -30,7 +37,11 @@ function fold(root: Element) {
         btn.className = "subnote-toggle";
         btn.type = "button";
         btn.setAttribute("aria-expanded", "false");
-        btn.innerHTML = '<span class="subnote-arrow">▸</span> Opcionális';
+        const arrow = document.createElement("span");
+        arrow.className = "subnote-arrow";
+        arrow.textContent = "▸";
+        btn.appendChild(arrow);
+        btn.appendChild(document.createTextNode(" Opcionális: " + topicOf(li)));
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
