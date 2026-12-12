@@ -1,0 +1,92 @@
+// On the website the interactive planner replaces the static list written for Obsidian
+.callout[data-callout="utvonal-obsidian"] {
+  display: none;
+}
+
+.journey-planner {
+  margin: 1.5rem 0;
+
+  .jp-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.8rem;
+  }
+
+  .jp-group {
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem 0.8rem;
+    margin: 0;
+
+    legend {
+      font-family: var(--headerFont);
+      font-weight: 600;
+      color: var(--dark);
+      padding: 0 0.3rem;
+    }
+  }
+
+  .jp-option {
+    display: block;
+    line-height: 1.5;
+    margin: 0.35rem 0;
+    cursor: pointer;
+
+    input {
+      margin-right: 0.35rem;
+      accent-color: var(--secondary);
+    }
+  }
+
+  .jp-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .jp-btn {
+    cursor: pointer;
+    font: inherit;
+    border: 1px solid var(--secondary);
+    background: var(--secondary);
+    color: var(--light);
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+
+    &.jp-btn-secondary {
+      background: none;
+      color: var(--secondary);
+    }
+  }
+
+  .jp-status {
+    color: var(--tertiary);
+  }
+
+  .jp-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+
+    .jp-chapter {
+      font-family: var(--headerFont);
+      font-weight: 600;
+      color: var(--gray);
+      margin: 1rem 0 0.3rem;
+    }
+
+    .jp-step {
+      counter-increment: step;
+      margin: 0.3rem 0 0.3rem 0.5rem;
+
+      &::before {
+        content: counter(step) ". ";
+        color: var(--gray);
+        display: inline-block;
+        min-width: 1.8rem;
+      }
+    }
+  }
+}

@@ -33,7 +33,7 @@ plugins:
         centerPull: 0.02
         nodeScale: 1.6
         showTags: false
-        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
+        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/", "útvonaltervező"]
         colorGroups: &szinek
           - { prefix: "index", color: "#7F7F7F" }
           - { prefix: "01-adatexport/", color: "#E15759" }
@@ -54,7 +54,7 @@ plugins:
         fontSize: 0.75
         scale: 1
         showTags: false
-        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
+        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/", "útvonaltervező"]
         colorGroups: *szinek
   - source: "@quartz-community/breadcrumbs"
     options:
@@ -72,3 +72,9 @@ plugins:
       position: left
       priority: 36
       group: toolbar
+  # Útvonaltervező: tick boxes + ordered reading list, only on the Útvonaltervező page
+  - source: ./plugins/journey-planner
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 5

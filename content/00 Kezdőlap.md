@@ -7,6 +7,12 @@ tipus: áttekintés
 
 Ez az útmutató végigvezet azon, hogyan jutsz el egy **Google Forms** vagy **Microsoft Forms** kérdőív nyers válaszaitól a szakdolgozatba vagy a TDK-dolgozatba beírható, helyesen közölt statisztikai eredményekig. Haladj **fentről lefelé**: minden lépés az előzőre épül.
 
+> [!tip] 🚀 Kezdd itt
+> Nem kell mindent elolvasnod. Szakdolgozathoz általában ez a legrövidebb út:
+> **1.2 vagy 1.3** (export) → **2.1–2.5** (átkódolás Excelben) → **3.1–3.3** (SPSS-be töltés) → **5.1–5.2** (a minta bemutatása) → **6.0**, majd a te próbád (6.1–6.4) → **7.1–7.3** (megírás).
+> A 4. fejezet fogalmaihoz akkor lapozz vissza, amikor egy jegyzet hivatkozik rájuk.
+> Ha a kurzusod mást kér (például csak kereszttáblát, vagy Excelben készíted a leíró statisztikát), az [[Útvonaltervező]] összeállítja a neked szóló jegyzetlistát.
+
 > [!tip] Hogyan használd?
 > - A kék, aláhúzott szavak **linkek**: kattints rájuk, és az adott jegyzethez jutsz.
 > - Ha a Ctrl lenyomása mellett egy linkre viszed az egeret, előnézetben is megnézheted.
