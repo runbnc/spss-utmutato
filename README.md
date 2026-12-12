@@ -10,7 +10,8 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 |---|---|
 | `content\` | A copy of the vault's notes and `Mellékletek`. **Don't edit here**: edit in Obsidian, then refresh the copy. |
 | `Tartalom frissitese.bat` | Double-click to refresh `content\` from the vault (runs `tartalom-frissitese.ps1`). |
-| `quartz.config.yaml` | Site settings: title, Hungarian language, graph colours, glossary hidden from the graph. |
+| `quartz.config.yaml` | Site settings: title, Hungarian language, body font (Atkinson Hyperlegible Next), graph colours, glossary hidden from the graph. |
+| `styles\custom.scss` | Readability CSS: line height and spacing between list items and paragraphs. |
 | `plugins\graph\` | Quartz's graph plugin (MIT licence) with one change: Obsidian-style folder colours and an exclude list. |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 

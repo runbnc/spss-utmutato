@@ -48,6 +48,8 @@ jobs:
           # our graph plugin (folder colours, glossary hidden) is a local plugin
           mkdir -p _quartz/plugins
           cp -r plugins/graph _quartz/plugins/graph
+          # our readability CSS (line height, list spacing)
+          cp styles/custom.scss _quartz/quartz/styles/custom.scss
           cd _quartz
           npm ci --no-audit --no-fund
           npx quartz plugin install --config ../quartz.config.yaml

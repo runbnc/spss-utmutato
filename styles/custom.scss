@@ -1,0 +1,25 @@
+@use "./variables.scss" as *;
+
+// Readability tweaks for the SPSS guide (copied into Quartz by the deploy workflow)
+.page article,
+.popover .popover-inner {
+  p,
+  li,
+  tbody {
+    line-height: 1.75;
+  }
+
+  // a little air between list items, also in nested lists
+  li {
+    margin-bottom: 0.4rem;
+  }
+  li > ul,
+  li > ol {
+    margin-top: 0.4rem;
+  }
+
+  p {
+    margin-top: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+}

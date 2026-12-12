@@ -8,6 +8,9 @@ configuration:
   locale: hu-HU
   baseUrl: example.github.io/spss-utmutato
   analytics: null
+  theme:
+    typography:
+      body: Atkinson Hyperlegible Next
   ignorePatterns:
     - .obsidian
     - private
