@@ -1,6 +1,6 @@
 ---
-tipus: áttekintés
 permalink: index
+tipus: áttekintés
 ---
 
 # 🧭 SPSS elemzési útmutató – Kezdőlap

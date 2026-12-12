@@ -19,6 +19,8 @@ interface D3Config {
         prefix: string;
         color: string;
     }[];
+    followCurrent?: boolean;
+    followZoom?: number;
 }
 interface GraphOptions {
     localGraph?: Partial<D3Config>;

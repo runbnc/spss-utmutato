@@ -220,7 +220,8 @@ import { cssColorToRgb } from "./cssColor";
 
       var degree = graphData.degree;
       function nodeRadius(d) {
-        return 2 + Math.sqrt(degree.get(d.id) || 0);
+        var r = 2 + Math.sqrt(degree.get(d.id) || 0);
+        return config.followCurrent && d.id === slug ? r + 3 : r;
       }
 
       var styles = getComputedStyle(document.documentElement);
@@ -303,6 +304,8 @@ import { cssColorToRgb } from "./cssColor";
       var currentTransform = d3.zoomIdentity;
       // Labels fade in when zoomed in (and show for the hovered node).
       var zoomLabelOpacity = 0;
+      // followCurrent: stays false until the reader pans, zooms or drags a node
+      var userMoved = false;
 
       function nodeColor(d) {
         var isCurrent = d.id === slug;
@@ -436,7 +439,10 @@ import { cssColorToRgb } from "./cssColor";
             hoveredNodeId !== null && focusOnHover && !hoveredNeighbours.has(d.id) ? 0.2 : 1;
 
           var isHovered = d.id === hoveredNodeId;
-          var labelAlpha = isHovered ? 1 : zoomLabelOpacity;
+          var labelAlpha =
+            isHovered || (config.followCurrent && d.id === slug && userMoved === false)
+              ? 1
+              : zoomLabelOpacity;
           var onScreen = x >= minX - 50 && x <= maxX + 50 && y >= minY - 20 && y <= maxY + 20;
           if (labelAlpha > 0 && onScreen) {
             var label = ensureLabel(n);
@@ -464,6 +470,10 @@ import { cssColorToRgb } from "./cssColor";
           gfx.stroke({ width: 2, color: color.color, alpha: color.alpha });
         } else {
           gfx.fill({ color: color.color, alpha: color.alpha });
+          if (config.followCurrent && node.id === slug) {
+            gfx.circle(0, 0, nodeRadius(node) + 3);
+            gfx.stroke({ width: 1.5, color: color.color, alpha: 0.6 });
+          }
         }
 
         gfx.eventMode = "static";
@@ -501,6 +511,7 @@ import { cssColorToRgb } from "./cssColor";
         };
 
         var dragStarted = function (event) {
+          userMoved = true;
           if (!event.active) simulation.alphaTarget(1).restart();
           event.subject.fx = event.subject.x;
           event.subject.fy = event.subject.y;
@@ -557,6 +568,7 @@ import { cssColorToRgb } from "./cssColor";
 
       if (enableZoom) {
         var zoomed = function (event) {
+          if (event.sourceEvent) userMoved = true;
           currentTransform = event.transform;
           stage.scale.set(currentTransform.k, currentTransform.k);
           stage.position.set(currentTransform.x, currentTransform.y);
@@ -578,7 +590,19 @@ import { cssColorToRgb } from "./cssColor";
 
       // The simulation's timer runs until the layout settles (and again while a node is
       // dragged); a frame is rendered per tick, and on zoom or hover. At rest nothing runs.
-      simulation.on("tick", requestRender);
+      var currentNode = nodeMap.get(slug);
+      var follow = function () {
+        if (!config.followCurrent || userMoved || !enableZoom || !currentNode) return;
+        var k = config.followZoom;
+        var t = d3.zoomIdentity
+          .translate(width / 2 - k * (currentNode.x + width / 2), height / 2 - k * (currentNode.y + height / 2))
+          .scale(k);
+        d3.select(app.canvas).call(zoom.transform, t);
+      };
+      simulation.on("tick", function () {
+        follow();
+        requestRender();
+      });
       simulation.restart();
       requestRender();
       return dispose;

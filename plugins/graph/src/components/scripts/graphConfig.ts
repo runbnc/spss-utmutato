@@ -20,6 +20,9 @@ export interface GraphConfig {
   excludePrefixes: string[];
   /** Node colours by slug prefix, first match wins (like Obsidian's colour groups). */
   colorGroups: { prefix: string; color: string }[];
+  /** Keep the current page centred (and zoomed to followZoom) until the reader pans or zooms. */
+  followCurrent: boolean;
+  followZoom: number;
 }
 
 const isNumber = (value: unknown): value is number =>
@@ -52,5 +55,7 @@ export function readGraphConfig(raw: Record<string, unknown> | null | undefined)
     colorGroups: Array.isArray(config.colorGroups)
       ? (config.colorGroups as { prefix: string; color: string }[])
       : [],
+    followCurrent: boolean(config.followCurrent, false),
+    followZoom: isNumber(config.followZoom) && config.followZoom > 0 ? config.followZoom : 1.5,
   };
 }

@@ -21,6 +21,11 @@ plugins:
     enabled: true
     options:
       localGraph:
+        # whole graph, centred and zoomed on the note being read
+        depth: -1
+        followCurrent: true
+        followZoom: 1.2
+        opacityScale: 0.7
         showTags: false
         excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
         colorGroups: &szinek
@@ -45,3 +50,10 @@ plugins:
   - source: "@quartz-community/footer"
     options:
       links: null
+  # A− / A / A+ text size buttons next to the dark-mode and reader-mode icons
+  - source: ./plugins/text-size
+    enabled: true
+    layout:
+      position: left
+      priority: 36
+      group: toolbar

@@ -13,6 +13,7 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 | `quartz.config.yaml` | Site settings: title, Hungarian language, body font (Atkinson Hyperlegible Next), graph colours, glossary hidden from the graph. |
 | `styles\custom.scss` | Readability CSS: line height and spacing between list items and paragraphs. |
 | `plugins\graph\` | Quartz's graph plugin (MIT licence) with one change: Obsidian-style folder colours and an exclude list. |
+| `plugins\text-size\` | The A− / A / A+ text size buttons in the left sidebar (remembered in the browser). |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 
 Left out of the website: `Archív`, `Claude outputs`, `Sablonok`, `90 Később`, `.obsidian`, `CLAUDE.md`, review files.

@@ -45,9 +45,9 @@ jobs:
           # the site's address comes from the repository, so nobody has to type it
           owner="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
           sed -i "s#^  baseUrl: .*#  baseUrl: ${owner}.github.io/${REPO}#" quartz.config.yaml
-          # our graph plugin (folder colours, glossary hidden) is a local plugin
+          # our local plugins: graph (folder colours, glossary hidden) and text size buttons
           mkdir -p _quartz/plugins
-          cp -r plugins/graph _quartz/plugins/graph
+          cp -r plugins/. _quartz/plugins/
           # our readability CSS (line height, list spacing)
           cp styles/custom.scss _quartz/quartz/styles/custom.scss
           cd _quartz

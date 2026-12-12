@@ -25,6 +25,8 @@ export interface D3Config {
   enableRadial?: boolean;
   excludePrefixes?: string[];
   colorGroups?: { prefix: string; color: string }[];
+  followCurrent?: boolean;
+  followZoom?: number;
 }
 
 export interface GraphOptions {
