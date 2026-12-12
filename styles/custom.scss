@@ -29,3 +29,7 @@
   color: var(--gray);
   opacity: 0.55;
 }
+
+/* Útvonaltervező has its own box above the graph, so hide it from the file list */
+.explorer li:has(> a[data-path="Útvonaltervező.md"]),
+.explorer a[data-path="Útvonaltervező.md"] { display: none; }

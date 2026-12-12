@@ -1,0 +1,12 @@
+.home-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--darkgray);
+  flex-shrink: 0;
+  &:hover { background: var(--lightgray); color: var(--secondary); }
+  svg { width: 22px; height: 22px; }
+}

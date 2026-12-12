@@ -1,0 +1,19 @@
+.planner-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--secondary) 8%, transparent);
+  color: var(--dark);
+  text-decoration: none;
+  line-height: 1.3;
+  &:hover { background: color-mix(in srgb, var(--secondary) 16%, transparent); }
+  .planner-link-icon { font-size: 1.6rem; }
+  .planner-link-text { display: flex; flex-direction: column; }
+  .planner-link-text strong { color: var(--secondary); font-size: 1.05rem; }
+  .planner-link-text span { font-size: 0.85rem; color: var(--darkgray); }
+  &.planner-link-here { opacity: 0.6; pointer-events: none; }
+}

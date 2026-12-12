@@ -78,3 +78,16 @@ plugins:
     layout:
       position: afterBody
       priority: 5
+  # house icon in the left toolbar -> 00 Kezdőlap (home page)
+  - source: ./plugins/home-button
+    enabled: true
+    layout:
+      position: left
+      priority: 19
+      group: toolbar
+  # Útvonaltervező box above the graph in the right sidebar
+  - source: ./plugins/planner-link
+    enabled: true
+    layout:
+      position: right
+      priority: 5
