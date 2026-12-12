@@ -1,0 +1,17 @@
+.explorer .subnote-box {
+  margin: 0 0 0.2rem 0.9rem;
+  .subnote-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--gray);
+    &:hover { color: var(--secondary); }
+  }
+  .subnote-arrow { display: inline-block; transition: transform 0.15s; }
+  .subnote-list { display: none; list-style: none; margin: 0.2rem 0 0 0; padding-left: 0.6rem; border-left: 1px solid var(--lightgray); }
+  &.open .subnote-list { display: block; }
+  &.open .subnote-arrow { transform: rotate(90deg); }
+}

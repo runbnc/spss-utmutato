@@ -91,3 +91,9 @@ plugins:
     layout:
       position: right
       priority: 5
+  # folds optional sub-notes (4.2.1, 6.1.1 …) under their parent note in the file list
+  - source: ./plugins/subnote-fold
+    enabled: true
+    layout:
+      position: left
+      priority: 99
