@@ -1,0 +1,68 @@
+# Builds the SPSS guide with Quartz and publishes it on GitHub Pages
+# every time you push to the main branch (or press "Run workflow").
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the notes
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, for the page dates
+
+      - name: Get Quartz 5.5.0
+        uses: actions/checkout@v7
+        with:
+          repository: jackyzha0/quartz
+          ref: v5.5.0
+          path: _quartz
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build the site
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          # the site's address comes from the repository, so nobody has to type it
+          owner="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          sed -i "s#^  baseUrl: .*#  baseUrl: ${owner}.github.io/${REPO}#" quartz.config.yaml
+          # our graph plugin (folder colours, glossary hidden) is a local plugin
+          mkdir -p _quartz/plugins
+          cp -r plugins/graph _quartz/plugins/graph
+          cd _quartz
+          npm ci --no-audit --no-fund
+          npx quartz plugin install --config ../quartz.config.yaml
+          npx quartz build --config ../quartz.config.yaml --directory ../content --output ../public
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

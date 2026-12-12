@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jackyzha0/quartz/v5/quartz/plugins/quartz-plugins.schema.json
+# Settings for the SPSS guide website (Quartz 5.5).
+# Only the differences from Quartz's defaults are listed here.
+# baseUrl is filled in automatically by .github/workflows/deploy.yml.
+extends: default
+configuration:
+  pageTitle: SPSS útmutató
+  locale: hu-HU
+  baseUrl: example.github.io/spss-utmutato
+  analytics: null
+  ignorePatterns:
+    - .obsidian
+    - private
+    - templates
+plugins:
+  # Graph with Obsidian-style folder colours; the glossary and tag pages are left out.
+  - source: ./plugins/graph
+    enabled: true
+    options:
+      localGraph:
+        showTags: false
+        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
+        colorGroups: &szinek
+          - { prefix: "index", color: "#7F7F7F" }
+          - { prefix: "01-adatexport/", color: "#E15759" }
+          - { prefix: "02-átkódolás-excelben/", color: "#F28E2B" }
+          - { prefix: "03-spss-be-töltés/", color: "#EDC948" }
+          - { prefix: "04-alapfogalmak/", color: "#59A14F" }
+          - { prefix: "05-leíró-statisztika/", color: "#76B7B2" }
+          - { prefix: "06-elemzések/", color: "#4E79A7" }
+          - { prefix: "07-eredmények-közlése/", color: "#B07AA1" }
+      globalGraph:
+        showTags: false
+        excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
+        colorGroups: *szinek
+  - source: "@quartz-community/breadcrumbs"
+    options:
+      rootName: Kezdőlap
+  # Not needed on GitHub Pages without a custom domain.
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/footer"
+    options:
+      links: null
