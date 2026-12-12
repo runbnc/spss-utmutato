@@ -21,6 +21,9 @@ interface D3Config {
     }[];
     followCurrent?: boolean;
     followZoom?: number;
+    nodeScale?: number;
+    centerPull?: number;
+    showLabels?: boolean;
 }
 interface GraphOptions {
     localGraph?: Partial<D3Config>;

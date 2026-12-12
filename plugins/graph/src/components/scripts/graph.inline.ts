@@ -220,7 +220,7 @@ import { cssColorToRgb } from "./cssColor";
 
       var degree = graphData.degree;
       function nodeRadius(d) {
-        var r = 2 + Math.sqrt(degree.get(d.id) || 0);
+        var r = (2 + Math.sqrt(degree.get(d.id) || 0)) * config.nodeScale;
         return config.followCurrent && d.id === slug ? r + 3 : r;
       }
 
@@ -276,6 +276,11 @@ import { cssColorToRgb } from "./cssColor";
         .force("center", d3.forceCenter().strength(centerForce))
         .force("link", d3.forceLink(graphLinks).distance(linkDistance))
         .force("collide", d3.forceCollide().radius(nodeRadius).iterations(3));
+      if (config.centerPull > 0) {
+        simulation
+          .force("x", d3.forceX(0).strength(config.centerPull))
+          .force("y", d3.forceY(0).strength(config.centerPull));
+      }
 
       if (enableRadial) {
         var radius = (Math.min(width, height) / 2) * 0.8;
@@ -379,7 +384,7 @@ import { cssColorToRgb } from "./cssColor";
           },
           resolution: window.devicePixelRatio * 4,
         });
-        label.anchor.set(0.5, 1.2);
+        label.anchor.set(0.5, config.showLabels ? -0.35 : 1.2);
         label.eventMode = "none";
         labelsContainer.addChild(label);
         nodeData.label = label;
@@ -440,7 +445,7 @@ import { cssColorToRgb } from "./cssColor";
 
           var isHovered = d.id === hoveredNodeId;
           var labelAlpha =
-            isHovered || (config.followCurrent && d.id === slug && userMoved === false)
+            isHovered || config.showLabels || (config.followCurrent && d.id === slug && userMoved === false)
               ? 1
               : zoomLabelOpacity;
           var onScreen = x >= minX - 50 && x <= maxX + 50 && y >= minY - 20 && y <= maxY + 20;

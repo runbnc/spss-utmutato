@@ -23,3 +23,9 @@
     margin-bottom: 0.9rem;
   }
 }
+
+// Full-screen graph: links a bit stronger, like in Obsidian
+.global-graph-container .graph-view.color-line {
+  color: var(--gray);
+  opacity: 0.55;
+}

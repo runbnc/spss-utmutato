@@ -27,6 +27,9 @@ export interface D3Config {
   colorGroups?: { prefix: string; color: string }[];
   followCurrent?: boolean;
   followZoom?: number;
+  nodeScale?: number;
+  centerPull?: number;
+  showLabels?: boolean;
 }
 
 export interface GraphOptions {

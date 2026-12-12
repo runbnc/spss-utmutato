@@ -24,8 +24,14 @@ plugins:
         # whole graph, centred and zoomed on the note being read
         depth: -1
         followCurrent: true
-        followZoom: 1.2
+        followZoom: 0.8
+        fontSize: 1.1
         opacityScale: 0.7
+        # same forces as the full graph, so both look like Obsidian
+        linkDistance: 80
+        repelForce: 3
+        centerPull: 0.02
+        nodeScale: 1.6
         showTags: false
         excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
         colorGroups: &szinek
@@ -38,6 +44,15 @@ plugins:
           - { prefix: "06-elemzések/", color: "#4E79A7" }
           - { prefix: "07-eredmények-közlése/", color: "#B07AA1" }
       globalGraph:
+        # tuned by eye to match the Obsidian graph view (graph.json settings)
+        enableRadial: false
+        linkDistance: 80
+        repelForce: 3
+        centerPull: 0.02
+        nodeScale: 1.6
+        showLabels: true
+        fontSize: 0.75
+        scale: 1
         showTags: false
         excludePrefixes: ["04-alapfogalmak/4.0-fogalomtár", "tags/"]
         colorGroups: *szinek

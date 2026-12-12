@@ -23,6 +23,12 @@ export interface GraphConfig {
   /** Keep the current page centred (and zoomed to followZoom) until the reader pans or zooms. */
   followCurrent: boolean;
   followZoom: number;
+  /** Multiplies node radius (Obsidian's node size). */
+  nodeScale: number;
+  /** Pull of every node towards the centre (like Obsidian's centre force); 0 = off. */
+  centerPull: number;
+  /** Always show every node's name, below the dot (like Obsidian with text fade 0). */
+  showLabels: boolean;
 }
 
 const isNumber = (value: unknown): value is number =>
@@ -57,5 +63,8 @@ export function readGraphConfig(raw: Record<string, unknown> | null | undefined)
       : [],
     followCurrent: boolean(config.followCurrent, false),
     followZoom: isNumber(config.followZoom) && config.followZoom > 0 ? config.followZoom : 1.5,
+    nodeScale: isNumber(config.nodeScale) && config.nodeScale > 0 ? config.nodeScale : 1,
+    centerPull: number(config.centerPull, 0),
+    showLabels: boolean(config.showLabels, false),
   };
 }
