@@ -97,8 +97,8 @@ flowchart TD
 
 | Kérdés | Függő változó | Független változó | Elemzés |
 | :--- | :--- | :--- | :--- |
-| Különbözik-e a nők és a férfiak között, mennyire értenek egyet egy állítással? | Likert-tétel (Ordinal) vagy index (Scale) | kategoriális, **2** csoport | Welch-féle t-próba + Mann–Whitney ellenőrzés |
-| Különbözik-e a lakóhely típusa szerint, mennyire aggódnak a válaszadók a munkaerőpiaci kilátásaik miatt? | Likert-tétel (Ordinal) vagy index (Scale) | kategoriális, **3+** csoport | Welch-féle ANOVA + Kruskal–Wallis ellenőrzés |
+| Különbözik-e a nők és a férfiak között, mennyire értenek egyet egy állítással? | Likert-tétel (Ordinal) vagy index (Scale) | kategoriális, **2** csoport | Welch-féle t-próba (Likert-tételnél + Mann–Whitney ellenőrzés) |
+| Különbözik-e a lakóhely típusa szerint, mennyire aggódnak a válaszadók a munkaerőpiaci kilátásaik miatt? | Likert-tétel (Ordinal) vagy index (Scale) | kategoriális, **3+** csoport | Welch-féle ANOVA (Likert-tételnél + Kruskal–Wallis ellenőrzés) |
 | Különbözik-e, milyen gyakran követik a híreket azok, akik hallottak már az alapjövedelemről, és akik még nem? | gyakorisági skála (Ordinal) | kategoriális, **2** csoport | Welch-féle t-próba + Mann–Whitney ellenőrzés |
 | Összefügg-e az alapjövedelem ismerete azzal, hogy ki tart az automatizáció miatti munkahelymegszűnésektől? | kategoriális | kategoriális | Kereszttábla |
 
